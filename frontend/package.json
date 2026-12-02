@@ -1,0 +1,16 @@
+{
+  "name": "laravel-passwordless-frontend",
+  "private": true,
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "build": "tsc -b packages/client packages/react packages/vue packages/svelte",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0",
+    "svelte": "^5.0.0",
+    "typescript": "^5.9.3",
+    "vue": "^3.5.0"
+  }
+}

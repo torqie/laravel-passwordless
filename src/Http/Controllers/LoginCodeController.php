@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 use Inertia\Inertia;
 use Inertia\Response as InertiaResponse;
+use Symfony\Component\HttpFoundation\Response;
 use Torqie\LaravelPasswordless\Contracts\AuthenticatesViaLoginCode;
 use Torqie\LaravelPasswordless\Contracts\GeneratesLoginCode;
 use Torqie\LaravelPasswordless\Contracts\ResolvesUserForSend;
@@ -41,7 +42,7 @@ class LoginCodeController extends Controller
      * POST /auth/code
      * Send the one-time code to the provided email address.
      */
-    public function send(Request $request, GeneratesLoginCode $action, ResolvesUserForSend $resolver): RedirectResponse
+    public function send(Request $request, GeneratesLoginCode $action, ResolvesUserForSend $resolver): Response
     {
         $request->validate([
             'email' => ['required', 'email'],
@@ -54,6 +55,10 @@ class LoginCodeController extends Controller
             $user->notify(new LoginCodeNotification($code));
             event(new LoginCodeSent($user));
         }
+        if (config('passwordless.api_only')) {
+            return response()->noContent(202, ['Cache-Control' => 'no-store']);
+        }
+
         // Store the email in session so the verify form knows whose code to check
         $request->session()->put('passwordless.pending_email', $request->input('email'));
 
@@ -89,11 +94,17 @@ class LoginCodeController extends Controller
      * POST /auth/code/verify
      * Verify the submitted code and authenticate the user.
      */
-    public function authenticate(Request $request, AuthenticatesViaLoginCode $action): RedirectResponse
+    public function authenticate(Request $request, AuthenticatesViaLoginCode $action): Response
     {
-        $request->validate([
-            'code' => ['required', 'string'],
-        ]);
+        $rules = ['code' => ['required', 'string']];
+        if (config('passwordless.api_only')) {
+            $validated = $request->validate($rules + ['email' => ['required', 'email']]);
+            $action->authenticate((string) $validated['email'], (string) $validated['code']);
+
+            return response()->noContent(headers: ['Cache-Control' => 'no-store']);
+        }
+
+        $request->validate($rules);
         $email = $request->session()->get('passwordless.pending_email');
         if ($email === null) {
             return redirect()->route('passwordless.login-code.request')

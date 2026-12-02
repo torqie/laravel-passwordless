@@ -63,7 +63,7 @@ class AuthenticateViaLoginCodeAction implements AuthenticatesViaLoginCode
                 $this->tokenGenerator->hash($code, $t->salt)
             ));
 
-        if ($token === null) {
+        if ($token === null || ! $token->consume()) {
             RateLimiter::hit($rateLimitKey, $decaySeconds);
 
             throw ValidationException::withMessages([
@@ -72,8 +72,6 @@ class AuthenticateViaLoginCodeAction implements AuthenticatesViaLoginCode
         }
 
         RateLimiter::clear($rateLimitKey);
-
-        $token->consume();
 
         $remember = (bool) config('passwordless.remember', false);
         Auth::guard((string) config('passwordless.guard', 'web'))->login($user, $remember);

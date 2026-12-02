@@ -1,0 +1,33 @@
+{
+  "name": "@torqie/laravel-passwordless-svelte",
+  "version": "0.1.0",
+  "description": "Laravel Passwordless JSON API integration for Svelte",
+  "license": "MIT",
+  "homepage": "https://laravelpasswordless.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/torqie/laravel-passwordless.git",
+    "directory": "frontend/packages/svelte"
+  },
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@torqie/laravel-passwordless-client": "0.1.0"
+  },
+  "peerDependencies": {
+    "svelte": "^5.0.0"
+  }
+}

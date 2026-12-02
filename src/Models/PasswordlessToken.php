@@ -117,11 +117,26 @@ class PasswordlessToken extends Model
      */
     public function consume(): bool
     {
+        $available = static::valid()->whereKey($this->getKey());
         if ($this->type === 'login_code') {
-            return (bool) $this->delete();
+            if ($available->delete() !== 1) {
+                return false;
+            }
+
+            $this->exists = false;
+
+            return true;
         }
 
-        return $this->markUsed();
+        $usedAt = now();
+        if ($available->update(['used_at' => $usedAt]) !== 1) {
+            return false;
+        }
+
+        $this->used_at = $usedAt;
+        $this->syncOriginalAttribute('used_at');
+
+        return true;
     }
 
     public function markUsed(): bool

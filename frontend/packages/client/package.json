@@ -1,0 +1,27 @@
+{
+  "name": "@torqie/laravel-passwordless-client",
+  "version": "0.1.0",
+  "description": "Typed browser client for the Laravel Passwordless JSON API",
+  "license": "MIT",
+  "homepage": "https://laravelpasswordless.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/torqie/laravel-passwordless.git",
+    "directory": "frontend/packages/client"
+  },
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  }
+}

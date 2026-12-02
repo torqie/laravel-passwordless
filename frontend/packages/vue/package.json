@@ -1,0 +1,33 @@
+{
+  "name": "@torqie/laravel-passwordless-vue",
+  "version": "0.1.0",
+  "description": "Laravel Passwordless JSON API integration for Vue",
+  "license": "MIT",
+  "homepage": "https://laravelpasswordless.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/torqie/laravel-passwordless.git",
+    "directory": "frontend/packages/vue"
+  },
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@torqie/laravel-passwordless-client": "0.1.0"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  }
+}

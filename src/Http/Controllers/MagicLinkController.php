@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 use Inertia\Inertia;
 use Inertia\Response as InertiaResponse;
+use Symfony\Component\HttpFoundation\Response;
 use Torqie\LaravelPasswordless\Contracts\AuthenticatesViaMagicLink;
 use Torqie\LaravelPasswordless\Contracts\GeneratesMagicLink;
 use Torqie\LaravelPasswordless\Contracts\ResolvesUserForSend;
@@ -39,7 +40,7 @@ class MagicLinkController extends Controller
     /**
      * POST /auth/magic-link
      */
-    public function send(Request $request, GeneratesMagicLink $action, ResolvesUserForSend $resolver): View|InertiaResponse|RedirectResponse
+    public function send(Request $request, GeneratesMagicLink $action, ResolvesUserForSend $resolver): View|InertiaResponse|Response
     {
         $request->validate(['email' => ['required', 'email']]);
         $user = $resolver->handle((string) $request->input('email'), (string) $request->ip());
@@ -50,6 +51,10 @@ class MagicLinkController extends Controller
             $user->notify(new MagicLinkNotification($url));
             event(new MagicLinkSent($user, $url));
         }
+        if (config('passwordless.api_only')) {
+            return response()->noContent(202, ['Cache-Control' => 'no-store']);
+        }
+
         if (config('passwordless.inertia')) {
             /** @var string $component */
             $component = config('passwordless.components.magic_link_sent', 'Auth/MagicLinkSent');
@@ -69,7 +74,14 @@ class MagicLinkController extends Controller
         Request $request,
         string $token,
         AuthenticatesViaMagicLink $action
-    ): RedirectResponse {
+    ): Response {
+        if (config('passwordless.api_only')) {
+            $request->validate(['email' => ['required', 'email']]);
+            $action->authenticate($token);
+
+            return response()->noContent(headers: ['Cache-Control' => 'no-store']);
+        }
+
         return $action->authenticate($token);
     }
 }

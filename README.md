@@ -7,6 +7,10 @@
 
 Passwordless authentication for Laravel via **magic links** and **login codes** (OTP). No passwords, no complexity — just click a link or type a code.
 
+Read the [official Laravel Passwordless docs](https://laravelpasswordless.com/php) for installation, magic link login, and email login codes.
+
+For a standalone frontend, see the [JSON API and Vue, React, and Svelte setup](https://github.com/torqie/laravel-passwordless/tree/main/frontend#readme).
+
 - 🔗 **Magic links** — a signed, time-limited URL sent by email; click to log in instantly
 - 🔢 **Login codes** — a short numeric/alphanumeric code sent by email; enter it on a verify form
 - 🔄 Use one flow, the other, or both at the same time

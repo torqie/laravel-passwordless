@@ -19,6 +19,9 @@ return [
     */
     'type' => env('PASSWORDLESS_TYPE', 'both'),
 
+    'api_only' => env('PASSWORDLESS_API_ONLY', false),
+    'frontend_callback_url' => env('PASSWORDLESS_FRONTEND_CALLBACK_URL'),
+
     /*
     |--------------------------------------------------------------------------
     | Token TTL (minutes)

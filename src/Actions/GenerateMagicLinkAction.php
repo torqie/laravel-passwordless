@@ -19,6 +19,7 @@ class GenerateMagicLinkAction implements GeneratesMagicLink
     {
         $ttl = (int) config('passwordless.ttl', 15);
         $token = $this->tokenGenerator->makeToken();
+        $url = $this->urlBuilder->buildMagicLinkUrl($token['plain'], $ttl);
 
         // Revoke any existing valid tokens so only one is active at a time.
         PasswordlessToken::where('authenticatable_type', $authenticatable->getMorphClass())
@@ -36,6 +37,6 @@ class GenerateMagicLinkAction implements GeneratesMagicLink
             'expires_at' => now()->addMinutes($ttl),
         ]);
 
-        return $this->urlBuilder->buildMagicLinkUrl($token['plain'], $ttl);
+        return $url;
     }
 }
