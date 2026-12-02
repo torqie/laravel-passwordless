@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-02
+
+### Added
+
+- Opt-in JSON API mode for standalone Vue, React, and Svelte frontends. Set `PASSWORDLESS_API_ONLY=true` and, for magic links, set `PASSWORDLESS_FRONTEND_CALLBACK_URL` to the frontend confirmation route.
+- Session-cookie authentication for login codes and magic links, with an endpoint for fetching the session’s CSRF token.
+- TypeScript client and framework adapters. See the [frontend setup guide](https://github.com/torqie/laravel-passwordless/tree/v2.3.0/frontend#readme).
+
+### Fixed
+
+- Credential redemption now checks that the token was consumed before signing a user in, so concurrent requests cannot reuse it.
+
+Existing Blade and Inertia installations continue to use their current routes unless API mode is enabled.
+
 ## [2.1.0] - 2026-08-02
 
 ### Fixed
